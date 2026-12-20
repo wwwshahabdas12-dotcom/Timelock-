@@ -8,18 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q -o *.zip -d proj
-      - name: Fix Java target
-        run: |
-          cat >> proj/app/build.gradle.kts <<'EOF'
-
-          android {
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-          }
-          EOF
+        run: unzip -q -o FocusLock_v2.zip -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
