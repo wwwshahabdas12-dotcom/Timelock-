@@ -8,7 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-                run: unzip -q -o "$(ls FocusLock_v*.zip | sort -V | tail -1)" -d proj
+        run: |
+          unzip -q -o "$(ls FocusLock_v*.zip | sort -V | tail -1)" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
