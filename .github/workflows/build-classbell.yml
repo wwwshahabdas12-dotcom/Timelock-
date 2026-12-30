@@ -1,0 +1,28 @@
+name: Build ClassBell
+on:
+  push:
+    paths:
+      - 'ClassBell_v*.zip'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -q -o "$(ls ClassBell_v*.zip | sort -V | tail -1)" -d cb
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Build debug APK
+        run: cd cb && gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClassBell-APK
+          path: cb/app/build/outputs/apk/debug/*.apk
